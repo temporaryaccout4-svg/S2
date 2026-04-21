@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry My Baccha ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(to top, #ff9a9e, #fad0c4);
+    text-align: center;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+section {
+    padding: 40px 20px;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -50px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-100vh); opacity: 0;}
+}
+
+/* Running button */
+#noBtn {
+    position: absolute;
+}
+
+/* Big heart game */
+.big-heart {
+    font-size: 60px;
+    cursor: pointer;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0%,100% {transform: scale(1);}
+    50% {transform: scale(1.3);}
+}
+
+.hidden { display: none; }
+
+.card {
+    background: rgba(255,255,255,0.2);
+    margin: 10px;
+    padding: 15px;
+    border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SECTION 1 -->
+<section>
+<h1>Hey Samiksha... my baccha 🥺❤️</h1>
+<p>I think I did something very stupid 😔</p>
+
+<p>Are you still angry?</p>
+
+<button onclick="startGame()">No 😇</button>
+<button id="noBtn" onmouseover="moveBtn()">Yes 😡</button>
+</section>
+
+<!-- SECTION 2 -->
+<section id="game" class="hidden">
+<h2>Tap the heart if you still love me 💖</h2>
+<div class="big-heart" onclick="tapHeart()">❤️</div>
+<p id="gameText"></p>
+</section>
+
+<!-- SECTION 3 -->
+<section>
+<h2>Our Cute Memories 🥺</h2>
+<div class="card">First talk 😳❤️</div>
+<div class="card">Silly fights 😅</div>
+<div class="card">Late night talks 🌙</div>
+<div class="card">You being cute 😍</div>
+</section>
+
+<!-- SECTION 4 -->
+<section>
+<h2>Things I Promise 😤</h2>
+<p>✔️ I’ll listen properly</p>
+<p>✔️ Won’t repeat mistake</p>
+<p>✔️ Will make you smile 😏</p>
+<p>✔️ Will annoy you… but with love 😜</p>
+</section>
+
+<!-- SECTION 5 -->
+<section>
+<h2>Secret Word 🔐</h2>
+<input type="text" id="password" placeholder="Enter our word">
+<button onclick="checkPass()">Unlock</button>
+<p id="secretMsg" class="hidden">Only you know me this well 🥺❤️</p>
+</section>
+
+<!-- FINAL -->
+<section id="final" class="hidden">
+<h1>I LOVE YOU SO MUCH MY BACCHA ❤️🥺</h1>
+<p>Please forgive me 😔</p>
+</section>
+
+<script>
+/* Running button */
+function moveBtn() {
+    let btn = document.getElementById("noBtn");
+    btn.style.top = Math.random()*80 + "%";
+    btn.style.left = Math.random()*80 + "%";
+}
+
+/* Start game */
+function startGame() {
+    document.getElementById("game").classList.remove("hidden");
+}
+
+let clicks = 0;
+
+/* Heart game */
+function tapHeart() {
+    clicks++;
+    let text = document.getElementById("gameText");
+
+    if(clicks==1) text.innerHTML="Still angry? 😔";
+    else if(clicks==2) text.innerHTML="Okay… little less angry? 😅";
+    else if(clicks==3) text.innerHTML="Smile please 🥺";
+    else if(clicks==4) text.innerHTML="That’s my baccha 😍";
+    else document.getElementById("final").classList.remove("hidden");
+}
+
+/* Password */
+function checkPass() {
+    let pass = document.getElementById("password").value.toLowerCase();
+    if(pass==="love") {
+        document.getElementById("secretMsg").classList.remove("hidden");
+    } else {
+        alert("Wrong 😜 try again");
+    }
+}
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
